@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { SiteIcon } from "./layout";
+import { SiteIcon } from "./components";
 
 const principles = [
   ["01","Minimal foundation","Start with essential components and keep the base system lean."],
