@@ -1,0 +1,54 @@
+name: Deploy BlueHat Linux website
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+      - name: Validate static site
+        shell: bash
+        run: |
+          test -f index.html
+          test -f about.html
+          test -f features.html
+          test -f downloads.html
+          test -f documentation.html
+          test -f development.html
+          test -f news.html
+          test -f 404.html
+          test -f assets/style.css
+          test -f assets/bluehat.svg
+          test -f assets/linux-workstation.svg
+          test -f assets/bluehat-social.svg
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: .
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    needs: build
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
