@@ -2,8 +2,7 @@ name: Deploy BlueHat Linux website
 
 on:
   push:
-    branches:
-      - main
+    branches: [main]
   workflow_dispatch:
 
 permissions:
@@ -21,27 +20,19 @@ jobs:
     steps:
       - name: Check out source
         uses: actions/checkout@v4
-      - name: Configure GitHub Pages
-        uses: actions/configure-pages@v5
-      - name: Validate static site
-        shell: bash
-        run: |
-          test -f index.html
-          test -f about.html
-          test -f features.html
-          test -f downloads.html
-          test -f documentation.html
-          test -f development.html
-          test -f news.html
-          test -f 404.html
-          test -f assets/style.css
-          test -f assets/bluehat.svg
-          test -f assets/linux-workstation.svg
-          test -f assets/bluehat-social.svg
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Install dependencies
+        run: npm install
+      - name: Build Next.js static export
+        run: npm run build
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: .
+          path: out
   deploy:
     environment:
       name: github-pages

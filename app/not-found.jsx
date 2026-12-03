@@ -1,0 +1,2 @@
+import Link from "next/link";
+export default function NotFound(){return <section className="not-found"><strong>404</strong><h1>Page not found</h1><p>The requested page does not exist or may have moved.</p><Link className="old-button gold" href="/">Return to BlueHat home</Link></section>}
